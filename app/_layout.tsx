@@ -1,23 +1,36 @@
 import { useEffect, useState } from 'react';
 import { Slot, useRouter, useSegments } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import i18next from 'i18next';
 import { TOKEN_KEY } from '../src/api/client';
 import { getMe } from '../src/api/auth';
+import { useAuthState } from '../src/store/authState';
+import '../src/i18n'; // initializes i18next synchronously
 import '../global.css';
 
+const ONBOARDED_KEY = '@gymai_onboarded';
+const LANG_KEY = '@gymai_lang';
+
 export default function RootLayout() {
-  const [ready, setReady] = useState(false);
-  const [authed, setAuthed] = useState(false);
   const router = useRouter();
   const segments = useSegments();
+  const [ready, setReady] = useState(false);
+  const [onboarded, setOnboarded] = useState(false);
+  const { isAuthed, setAuthed } = useAuthState();
 
   useEffect(() => {
     (async () => {
       try {
+        // Restore language preference
+        const savedLang = await AsyncStorage.getItem(LANG_KEY);
+        if (savedLang) await i18next.changeLanguage(savedLang);
+
         const token = await AsyncStorage.getItem(TOKEN_KEY);
         if (token) {
           await getMe();
           setAuthed(true);
+          const ob = await AsyncStorage.getItem(ONBOARDED_KEY);
+          setOnboarded(!!ob);
         }
       } catch {
         await AsyncStorage.removeItem(TOKEN_KEY);
@@ -25,16 +38,24 @@ export default function RootLayout() {
         setReady(true);
       }
     })();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (!ready) return;
-    const inAuth = (segments[0] as string) === '(auth)';
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    if (!authed && !inAuth) router.replace('/(auth)/login' as any);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    if (authed && inAuth) router.replace('/(tabs)' as any);
-  }, [ready, authed, segments]);
+    const seg0 = segments[0] as string;
+    const inAuth = seg0 === '(auth)';
+    const inOnboarding = seg0 === 'onboarding';
+    const inTabs = seg0 === '(tabs)';
+
+    if (!isAuthed) {
+      if (!inAuth) router.replace('/(auth)/login' as any);
+    } else if (!onboarded) {
+      if (!inOnboarding) router.replace('/onboarding' as any);
+    } else {
+      if (!inTabs) router.replace('/(tabs)' as any);
+    }
+  }, [ready, isAuthed, onboarded]);
 
   if (!ready) return null;
   return <Slot />;

@@ -5,6 +5,7 @@ import i18next from 'i18next';
 import { TOKEN_KEY } from '../src/api/client';
 import { getMe } from '../src/api/auth';
 import { useAuthState } from '../src/store/authState';
+import { useOnboardingState } from '../src/store/onboardingState';
 import '../src/i18n'; // initializes i18next synchronously
 import '../global.css';
 
@@ -15,8 +16,8 @@ export default function RootLayout() {
   const router = useRouter();
   const segments = useSegments();
   const [ready, setReady] = useState(false);
-  const [onboarded, setOnboarded] = useState(false);
   const { isAuthed, setAuthed } = useAuthState();
+  const { isOnboarded: onboarded, setOnboarded } = useOnboardingState();
 
   useEffect(() => {
     (async () => {
@@ -30,7 +31,7 @@ export default function RootLayout() {
           await getMe();
           setAuthed(true);
           const ob = await AsyncStorage.getItem(ONBOARDED_KEY);
-          setOnboarded(!!ob);
+          if (ob) setOnboarded(true);
         }
       } catch {
         await AsyncStorage.removeItem(TOKEN_KEY);

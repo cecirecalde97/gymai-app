@@ -77,6 +77,7 @@ export default {
     section_muscles: 'GRUPOS MUSCULARES',
   },
   home: {
+    tab_label: 'Inicio',
     greeting_morning: '¡Buenos días, {{name}}! 👋',
     greeting_afternoon: '¡Buenas tardes, {{name}}! 👋',
     greeting_evening: '¡Buenas noches, {{name}}! 👋',
@@ -122,14 +123,17 @@ export default {
     add_more: 'Agregar más ejercicios',
   },
   history: {
+    tab_label: 'Historial',
     title: 'Historial',
     total_sessions: 'Sesiones totales',
     current_streak: 'Racha actual',
     most_trained: 'Más entrenado',
     days: 'días',
     recent_sessions: 'SESIONES RECIENTES',
+    no_workout_this_day: 'Sin entrenamiento este día',
   },
   profile: {
+    tab_label: 'Perfil',
     title: 'Perfil',
     my_stats: 'MIS ESTADÍSTICAS',
     total_workouts: 'Entrenamientos',

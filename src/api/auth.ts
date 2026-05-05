@@ -4,6 +4,7 @@ import { api, TOKEN_KEY } from './client';
 export interface User {
   id: string;
   auth_id: string;
+  email?: string;
   name: string;
   age?: number;
   weight_kg?: number;
@@ -13,6 +14,9 @@ export interface User {
   gym_days_per_week: number;
   available_equipment: string[];
   preferred_language: string;
+  sex?: 'male' | 'female' | 'other';
+  weight_unit?: 'kg' | 'lbs';
+  height_unit?: 'cm' | 'ft';
 }
 
 export async function login(email: string, password: string) {

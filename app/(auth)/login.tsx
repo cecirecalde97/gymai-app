@@ -5,9 +5,11 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { login, register } from '../../src/api/auth';
+import { useAuthState } from '../../src/store/authState';
 
 export default function LoginScreen() {
   const router = useRouter();
+  const { setAuthed } = useAuthState();
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -24,7 +26,7 @@ export default function LoginScreen() {
       } else {
         await register(email.trim(), password, name.trim());
       }
-      router.replace('/(tabs)');
+      setAuthed(true);
     } catch (err: unknown) {
       Alert.alert('Error', err instanceof Error ? err.message : 'Something went wrong');
     } finally {

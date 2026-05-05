@@ -3,7 +3,7 @@ import { api } from './client';
 export interface SessionLog {
   routineId?: string;
   durationMinutes?: number;
-  completedExercises?: { exercise_id: string }[];
+  completedExercises?: { exercise_id: string; name?: string; sets?: number; reps?: string; weight_kg?: number | null }[];
   exerciseFeedback?: { exerciseId: string; feedback: 'too_easy' | 'right' | 'too_hard' }[];
 }
 
@@ -11,12 +11,17 @@ export interface Stats {
   totalSessions: number;
   streak: number;
   mostTrained: string | null;
+  totalTime: number;
+  longestStreak: number;
 }
 
 export interface Session {
   id: string;
   routine_id?: string;
+  routine_name?: string | null;
+  target_muscle_group?: string | null;
   duration_minutes?: number;
+  completed_exercises?: { exercise_id: string; name?: string; sets?: number; reps?: string; weight_kg?: number | null }[];
   completed_at: string;
 }
 

@@ -77,6 +77,7 @@ export default {
     section_muscles: 'MUSCLE GROUPS',
   },
   home: {
+    tab_label: 'Home',
     greeting_morning: 'Good morning, {{name}}! 👋',
     greeting_afternoon: 'Good afternoon, {{name}}! 👋',
     greeting_evening: 'Good evening, {{name}}! 👋',
@@ -122,14 +123,17 @@ export default {
     add_more: 'Add More Exercises',
   },
   history: {
+    tab_label: 'History',
     title: 'History',
     total_sessions: 'Total Sessions',
     current_streak: 'Current Streak',
     most_trained: 'Most Trained',
     days: 'days',
     recent_sessions: 'RECENT SESSIONS',
+    no_workout_this_day: 'No workout on this day',
   },
   profile: {
+    tab_label: 'Profile',
     title: 'Profile',
     my_stats: 'MY STATS',
     total_workouts: 'Total Workouts',

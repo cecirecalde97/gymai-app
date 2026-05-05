@@ -1,0 +1,5 @@
+{
+  "buildCommand": "npx expo export --platform web && npx workbox generateSW workbox-config.js",
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

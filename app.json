@@ -7,9 +7,22 @@
     "scheme": "gymai",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0A0A0A",
+    "icon": "./assets/icon.png",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.gymai.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/favicon.png",
+      "themeColor": "#FF6B00",
+      "backgroundColor": "#0A0A0A",
+      "name": "GymAI",
+      "shortName": "GymAI",
+      "description": "Your personal AI gym trainer",
+      "display": "standalone",
+      "orientation": "portrait"
     },
     "plugins": [
       "expo-router",

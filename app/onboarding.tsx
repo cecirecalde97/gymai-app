@@ -205,20 +205,25 @@ export default function OnboardingScreen() {
       const weightKg = wu === 'lbs' ? parseFloat(weight) / 2.205 : parseFloat(weight);
       const heightCm = hu === 'ft' ? parseFloat(height) * 30.48 : parseFloat(height);
 
-      await updateProfile({
-        name: name || undefined,
-        age: age ? parseInt(age) : undefined,
-        weight_kg: weight ? Math.round(weightKg * 10) / 10 : undefined,
-        height_cm: height ? Math.round(heightCm) : undefined,
-        sex: sex as any,
-        goal: goal as any,
-        level: level as any,
-        gym_days_per_week: days,
-        available_equipment: eq,
-        weight_unit: wu,
-        height_unit: hu,
-        preferred_language: lang,
-      });
+      try {
+        await updateProfile({
+          name: name || undefined,
+          age: age ? parseInt(age) : undefined,
+          weight_kg: weight ? Math.round(weightKg * 10) / 10 : undefined,
+          height_cm: height ? Math.round(heightCm) : undefined,
+          sex: sex as any,
+          goal: goal as any,
+          level: level as any,
+          gym_days_per_week: days,
+          available_equipment: eq,
+          weight_unit: wu,
+          height_unit: hu,
+          preferred_language: lang,
+        });
+      } catch (e) {
+        console.error('onboarding profile save error (non-fatal):', e);
+      }
+
       await AsyncStorage.setItem('@gymai_onboarded', '1');
       await AsyncStorage.setItem('@gymai_lang', lang);
       setOnboarded(true);
